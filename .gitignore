@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+client/dist/
+dist/
+build/
+
+# Environment files
+.env
+server/.env
+client/.env
+*.env.local
+node_modules/
+atlas-credentials.env
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
