@@ -79,7 +79,6 @@ async function seedDatabase() {
     jobsPosted: 1850,
     volunteersPlaced: 12400,
   });
-
   console.log("[Seed] Seeded sample NGO opportunities and impact metrics.");
   await mongoose.disconnect();
 }
