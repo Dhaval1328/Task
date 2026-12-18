@@ -1,36 +1,42 @@
-import 'dotenv/config';
-import express from 'express';
-import cors from 'cors';
-import { connectDB } from './config/db.js';
-import apiRoutes from './routes/api.js';
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import { connectDB } from "./config/db.js";
+import apiRoutes from "./routes/api.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 
 app.use(
   cors({
     origin: CLIENT_URL,
     credentials: true,
-  })
+  }),
 );
 app.use(express.json());
 
-app.get('/', (_req, res) => {
+app.get("/", (_req, res) => {
   res.json({
-    name: 'HireNGO API',
-    status: 'running',
-    endpoints: ['/api/health', '/api/metrics', '/api/opportunities', '/api/newsletter'],
+    name: "HireNGO API",
+    status: "running",
+    endpoints: [
+      "/api/health",
+      "/api/metrics",
+      "/api/opportunities",
+      "/api/newsletter",
+    ],
   });
 });
 
-app.use('/api', apiRoutes);
+app.use("/api", apiRoutes);
 
-// Global error handler
+// Global error handler...
+
 app.use((err, _req, res, _next) => {
-  console.error('[API Error]', err);
+  console.error("[API Error]", err);
   res.status(err.status || 500).json({
-    message: err.message || 'Internal server error',
+    message: err.message || "Internal server error",
   });
 });
 
