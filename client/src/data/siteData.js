@@ -65,67 +65,12 @@ export const DEFAULT_METRICS = {
   volunteersPlaced: 12400,
 };
 
-export const FALLBACK_OPPORTUNITIES = [
-  {
-    _id: 'opp-1',
-    title: 'Field Climate Program Coordinator',
-    organization: 'GreenEarth Alliance',
-    category: 'Climate & Environment',
-    location: 'Remote / Nairobi, Kenya',
-    type: 'Full-time',
-    description:
-      'Coordinate community reforestation partnerships, track carbon resilience milestones, and support regional NGO leads.',
-  },
-  {
-    _id: 'opp-2',
-    title: 'Digital Literacy Curriculum Fellow',
-    organization: 'EduSpark Foundation',
-    category: 'Education',
-    location: 'Hybrid / Bengaluru, India',
-    type: 'Fellowship',
-    description:
-      'Design open-access STEM and digital literacy modules for rural secondary schools and train local educators.',
-  },
-  {
-    _id: 'opp-3',
-    title: 'Mobile Clinic Operations Volunteer',
-    organization: 'MedReach Global',
-    category: 'Healthcare',
-    location: 'On-site / Manila, Philippines',
-    type: 'Volunteer',
-    description:
-      'Assist medical outreach teams with patient intake, cold-chain inventory tracking, and community health workshops.',
-  },
-  {
-    _id: 'opp-4',
-    title: 'Legal Advocacy & Policy Analyst',
-    organization: 'CivicBridge',
-    category: 'Human Rights',
-    location: 'Remote / Global',
-    type: 'Part-time',
-    description:
-      'Research civic access legislation, draft policy briefs, and support grassroots human rights coalitions.',
-  },
-  {
-    _id: 'opp-5',
-    title: 'Emergency Logistics & Rapid Response Lead',
-    organization: 'ShelterHope',
-    category: 'Disaster Relief',
-    location: 'On-site / Regional Hubs',
-    type: 'Full-time',
-    description:
-      'Manage emergency shelter kits, supply-chain routing, and rapid volunteer deployment during climate crises.',
-  },
-  {
-    _id: 'opp-6',
-    title: 'Full-Stack Open Data Engineer',
-    organization: 'OpenHorizon',
-    category: 'Tech for Good',
-    location: 'Remote / Global',
-    type: 'Volunteer',
-    description:
-      'Build accessible public dashboards that help humanitarian agencies map clean-water and food security gaps.',
-  },
+export const JOB_TYPES = [
+  'Full-time',
+  'Part-time',
+  'Volunteer',
+  'Fellowship',
+  'Internship',
 ];
 
 export const CORE_VALUES = [

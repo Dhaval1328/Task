@@ -4,7 +4,7 @@ import { HeartHandshake, Menu, X, ArrowUpRight } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Opportunities', to: '/#opportunities' },
+  { label: 'Jobs', to: '/jobs' },
   { label: 'Impact', to: '/#impact' },
   { label: 'About Us', to: '/about' },
 ];
@@ -18,6 +18,9 @@ export default function Navbar() {
   const isNavItemActive = (to) => {
     if (to === '/') {
       return location.pathname === '/' && !location.hash;
+    }
+    if (to === '/jobs') {
+      return location.pathname.startsWith('/jobs');
     }
     if (to.startsWith('/#')) {
       return location.pathname === '/' && location.hash === to.slice(1);
@@ -77,7 +80,7 @@ export default function Navbar() {
             Our Mission
           </Link>
           <Link
-            to="/#opportunities"
+            to="/jobs"
             className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
           >
             Browse Roles
@@ -124,7 +127,7 @@ export default function Navbar() {
             })}
             <div className="mt-3 border-t border-sand-200 pt-3">
               <Link
-                to="/#opportunities"
+                to="/jobs"
                 onClick={closeMenu}
                 className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
               >

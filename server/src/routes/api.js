@@ -1,6 +1,6 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import { Opportunity } from '../models/Opportunity.js';
+import { Job } from '../models/Job.js';
 import { ImpactMetric } from '../models/ImpactMetric.js';
 import { Subscriber } from '../models/Subscriber.js';
 
@@ -55,19 +55,21 @@ router.get('/metrics', async (_req, res, next) => {
 
 /**
  * GET /api/opportunities
- * Supports optional ?q= keyword search and ?category= filter.
+ * Backward-compatible alias querying the Job collection.
  */
 router.get('/opportunities', async (req, res, next) => {
   try {
     if (!isDbConnected()) {
-      return res.json({ opportunities: [], source: 'disconnected' });
+      return res.status(503).json({
+        message: 'Database is not connected. Configure MONGODB_URI in server/.env.',
+      });
     }
 
     const { q = '', category = '' } = req.query;
-    const filter = {};
+    const filter = { isActive: true };
 
     if (category && category !== 'All') {
-      filter.category = String(category);
+      filter.cause = String(category);
     }
 
     const trimmedQuery = String(q).trim();
@@ -77,16 +79,20 @@ router.get('/opportunities', async (req, res, next) => {
       filter.$or = [
         { title: regex },
         { organization: regex },
+        { city: regex },
         { location: regex },
+        { summary: regex },
         { description: regex },
-        { category: regex },
+        { cause: regex },
       ];
     }
 
-    const opportunities = await Opportunity.find(filter)
-      .sort({ createdAt: -1 })
-      .limit(24)
-      .lean();
+    const jobs = await Job.find(filter).sort({ createdAt: -1 }).limit(24).lean();
+    const opportunities = jobs.map((job) => ({
+      ...job,
+      category: job.cause,
+      type: job.jobType,
+    }));
 
     return res.json({ opportunities, source: 'database' });
   } catch (error) {

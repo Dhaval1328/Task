@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 import apiRoutes from "./routes/api.js";
+import jobRoutes from "./routes/jobs.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -23,12 +24,16 @@ app.get("/", (_req, res) => {
     endpoints: [
       "/api/health",
       "/api/metrics",
+      "/api/jobs",
+      "/api/jobs/:id",
+      "/api/jobs/:id/apply",
       "/api/opportunities",
       "/api/newsletter",
     ],
   });
 });
 
+app.use("/api/jobs", jobRoutes);
 app.use("/api", apiRoutes);
 
 // Global error handler...

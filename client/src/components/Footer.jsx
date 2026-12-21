@@ -15,7 +15,7 @@ import {
 const SITEMAP = {
   Platform: [
     { label: 'Home', to: '/' },
-    { label: 'Browse Opportunities', to: '/#opportunities' },
+    { label: 'Job Directory', to: '/jobs' },
     { label: 'Partner NGOs', to: '/#partners' },
     { label: 'Impact Metrics', to: '/#impact' },
   ],

@@ -1,73 +1,60 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import HeroSection from '../components/HeroSection.jsx';
 import PartnerMarquee from '../components/PartnerMarquee.jsx';
 import ImpactMetrics from '../components/ImpactMetrics.jsx';
 import OpportunitiesSection from '../components/OpportunitiesSection.jsx';
-import { FALLBACK_OPPORTUNITIES } from '../data/siteData.js';
-
-function filterOpportunitiesLocally(items, query, category) {
-  const q = query.trim().toLowerCase();
-  return items.filter((item) => {
-    const matchesCategory = category === 'All' || item.category === category;
-    if (!matchesCategory) return false;
-    if (!q) return true;
-
-    return (
-      item.title.toLowerCase().includes(q) ||
-      item.organization.toLowerCase().includes(q) ||
-      item.location.toLowerCase().includes(q) ||
-      item.category.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q)
-    );
-  });
-}
 
 export default function HomePage() {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [dbOpportunities, setDbOpportunities] = useState(null);
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reloadTick, setReloadTick] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true);
+    setError('');
 
-    const params = new URLSearchParams();
+    const params = new URLSearchParams({ limit: '6', page: '1' });
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
-    if (selectedCategory !== 'All') params.set('category', selectedCategory);
+    if (selectedCategory !== 'All') params.set('cause', selectedCategory);
 
-    fetch(`/api/opportunities?${params.toString()}`, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.source === 'database' && Array.isArray(data.opportunities)) {
-          setDbOpportunities(data.opportunities);
-        } else {
-          setDbOpportunities(null);
+    fetch(`/api/jobs?${params.toString()}`, { signal: controller.signal })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.message || 'Unable to load NGO opportunities.');
         }
+        return data;
+      })
+      .then((data) => {
+        setJobs(Array.isArray(data.jobs) ? data.jobs : []);
       })
       .catch((err) => {
-        if (err.name !== 'AbortError') {
-          setDbOpportunities(null);
-        }
+        if (err.name === 'AbortError') return;
+        setJobs([]);
+        setError(
+          err.message ||
+            'Could not connect to the HireNGO API. Ensure the Express server and MongoDB Atlas are running.'
+        );
+      })
+      .finally(() => {
+        setLoading(false);
       });
 
     return () => controller.abort();
-  }, [searchQuery, selectedCategory]);
-
-  const displayedOpportunities = useMemo(() => {
-    if (dbOpportunities !== null) {
-      return dbOpportunities;
-    }
-    return filterOpportunitiesLocally(
-      FALLBACK_OPPORTUNITIES,
-      searchQuery,
-      selectedCategory
-    );
-  }, [dbOpportunities, searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, reloadTick]);
 
   const handleSearchSubmit = () => {
-    const el = document.getElementById('opportunities');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (selectedCategory !== 'All') params.set('cause', selectedCategory);
+    const queryString = params.toString();
+    navigate(queryString ? `/jobs?${queryString}` : '/jobs');
   };
 
   const handleResetFilters = () => {
@@ -87,8 +74,10 @@ export default function HomePage() {
       <PartnerMarquee />
       <ImpactMetrics />
       <OpportunitiesSection
-        opportunities={displayedOpportunities}
-        loading={false}
+        opportunities={jobs}
+        loading={loading}
+        error={error}
+        onRetry={() => setReloadTick((t) => t + 1)}
         selectedCategory={selectedCategory}
         searchQuery={searchQuery}
         onResetFilters={handleResetFilters}

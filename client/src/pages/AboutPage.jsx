@@ -112,7 +112,7 @@ export default function AboutPage() {
             </div>
 
             <Link
-              to="/#opportunities"
+              to="/jobs"
               className="inline-flex items-center gap-1.5 self-start rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800 sm:self-auto"
             >
               Explore Open Roles
