@@ -36,7 +36,7 @@ app.get("/", (_req, res) => {
 app.use("/api/jobs", jobRoutes);
 app.use("/api", apiRoutes);
 
-// Global error handler...
+// Global error handler
 
 app.use((err, _req, res, _next) => {
   console.error("[API Error]", err);
