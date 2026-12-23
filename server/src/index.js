@@ -48,7 +48,7 @@ app.use((err, _req, res, _next) => {
 async function startServer() {
   await connectDB();
   app.listen(PORT, () => {
-    console.log(`[Server] HireNGO API listening on http://localhost:${PORT}`);
+    console.log(`HireNGO API listening on http://localhost:${PORT}`);
   });
 }
 
