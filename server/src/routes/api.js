@@ -16,7 +16,7 @@ function isDbConnected() {
   return mongoose.connection.readyState === 1;
 }
 
-/*
+/**
  * GET /api/health
  * Basic health check including database connection status.
  */
@@ -84,7 +84,7 @@ router.get("/opportunities", async (req, res, next) => {
         { location: regex },
         { summary: regex },
         { description: regex },
-        { cause: regex },
+        { cause: regex },          
       ];
     }
 
